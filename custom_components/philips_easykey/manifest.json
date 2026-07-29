@@ -1,0 +1,13 @@
+{
+  "domain": "philips_easykey",
+  "name": "Philips EasyKey",
+  "codeowners": ["@mervyn"],
+  "config_flow": true,
+  "dependencies": ["bluetooth"],
+  "documentation": "https://github.com/mervyn/philips-lock-ha",
+  "integration_type": "device",
+  "iot_class": "local_push",
+  "issue_tracker": "https://github.com/mervyn/philips-lock-ha/issues",
+  "requirements": ["cryptography>=41.0.0", "bleak-retry-connector>=3.5.0"],
+  "version": "0.1.0"
+}

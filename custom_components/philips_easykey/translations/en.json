@@ -1,0 +1,31 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Philips EasyKey",
+        "description": "Paste the values printed by get_lock_key.py.",
+        "data": {
+          "lock_key": "AES key (32 hex chars, password1 ‖ password2)",
+          "system_id": "System ID (hex)",
+          "mac": "Lock BLE MAC (XX:XX:XX:XX:XX:XX)",
+          "name": "Name"
+        }
+      }
+    },
+    "error": {
+      "invalid_key": "Key must be exactly 32 hex characters (16 bytes).",
+      "invalid_system_id": "System ID must be hex, even length, up to 32 characters.",
+      "invalid_mac": "MAC must look like XX:XX:XX:XX:XX:XX."
+    },
+    "abort": {
+      "already_configured": "This lock is already configured."
+    }
+  },
+  "entity": {
+    "event": {
+      "activity": {
+        "name": "Activity"
+      }
+    }
+  }
+}

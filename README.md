@@ -24,9 +24,37 @@ Alpha, DDL702E, 6200, 6300, 6500, 6500, 7300, 9100, 9200, 9300
 - 門鎖藍芽 address e.g. 00:00:00:00:00:00 
 - APP 帳號 密碼
 
+### 取得金鑰
+
+會輸出 password1, password2 & systemId **請務必妥善保存 可以開鎖的！！**
+同時會產生 .env  **一樣請務必妥善保存 可以開鎖的！！**
+
+```bash
+python3 get_lock_key.py --email 'user@mail.com' --password 'pass' --device-id '門鎖序號' --env
+password1: 123456789
+password2: 12124
+systemId: 111111
+
+```
 
 
-# 安裝及使用
+# 自訂元件(custom_components)安裝及使用
+
+1. 取得金鑰
+1. 把 custom_components 放到 HA/config/ ，然後重新開機
+1. 至「設定」>「裝置與服務」>「新增整合」搜尋 philips
+1. 填上必要資料
+
+note:
+lock_key = password1 + password2.
+e.g. 
+password1=12345678901234567890
+password2=123456
+=> lock_key=12345678901234567890123456
+
+
+
+# MQTT & python script 安裝及使用 
 
 ## Install (on the RPi4 / HA host)
 ```bash
@@ -36,28 +64,16 @@ pip3 install "bleak>=3.0,<4.0" cryptography requests
 pip3 install paho-mqtt
 ```
 
+## .env 新增 BTMAC
+BTMAC=AA:BB:CC:DD:EE:FF
 
-## 取得金鑰
-
-會輸出 password1, password2 & systemId **請務必妥善保存 可以開鎖的！！** 
-同時會產生 .env  **一樣請務必妥善保存 可以開鎖的！！**
-
-
-```bash
-python3 get_lock_key.py --email 'user@mail.com' --password 'pass' --device-id '門鎖序號' --env
-
-password1: 123456789
-password2: 12124
-systemId: 111111
-
-```
 
 ## 手動測試
 
 ```bash
 python3 listen_lock.py --key <32hex>                        # print events to stdout
 python3 listen_lock.py --key <32hex> --raw                  # also show idle beacons + hex
-python3 listen_lock.py --key <32hex> --device <your-device-id>  # only this lock
+python3 listen_lock.py --key <32hex> --device BTMAC         # only this lock
 LOCK_KEY=<32hex> python3 listen_lock.py                     # key via env instead of --key
 ```
 
@@ -70,7 +86,7 @@ Example output:
 ## Home Assistant integration (MQTT)
 
 ```bash
-python3 listen_lock.py --key <32hex> \
+python3 listen_lock.py  \
   --mqtt-host 127.0.0.1 --mqtt-user <u> --mqtt-pass <p> \
   --mqtt-topic philips_lock/event
 
@@ -79,8 +95,8 @@ python3 listen_lock.py --key <32hex> \
 
 ## Control (unlock/lock)
 
-手動開關鎖，需要進行藍芽配對所以在 HAOS 應該會掛掉? 
-不保證一定能用，好像有不同的 BLE 晶片??
+手動開關鎖，需要進行藍芽配對所以在 HAOS 直接執行會不能用。 
+另外不保證一定能用，好像有不同的 BLE 晶片??
 
 ```bash
 python3 unlock_lock.py --key <32hex> --system-id <hex> --mac <AA:BB:CC:DD:EE:FF> --action unlock
